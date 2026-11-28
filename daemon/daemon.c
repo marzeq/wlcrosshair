@@ -843,6 +843,7 @@ int run_daemon(void) {
     return 1;
   }
   bool visible = false;
+  bool hidden = false;
   int server = listen_socket();
   if (server < 0) {
     perror("Failed to listen on socket");
@@ -887,14 +888,27 @@ int run_daemon(void) {
       visible = !visible;
       if (visible)
         draw_png();
-      else
+      else {
         clear_surface();
+        hidden = false;
+      }
     } else if (utils_str_view_eq_cstr(command, "show")) {
       draw_png();
       visible = true;
     } else if (utils_str_view_eq_cstr(command, "hide")) {
       clear_surface();
       visible = false;
+      hidden =  false;
+    } else if (utils_str_view_eq_cstr(command, "supress")) {
+      if (visible) {
+        hidden = true;
+        clear_surface();
+      }
+    } else if (utils_str_view_eq_cstr(command, "unsupress")) {
+      if (visible) {
+        hidden = false;
+        draw_png();
+      }
     } else if (utils_str_view_eq_cstr(command, "reload")) {
       utils_arena next_arena = {0};
       utils_allocator next_alloc = utils_make_allocator_from_arena(&next_arena);
@@ -919,7 +933,7 @@ int run_daemon(void) {
         status = 1;
         break;
       }
-      if (visible)
+      if (visible  && !hidden)
         draw_png();
       utils_a_reset(config_alloc);
       config_arena = next_arena;

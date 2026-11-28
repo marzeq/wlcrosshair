@@ -9,7 +9,8 @@ const char* socket_path = "/tmp/crosshair.sock";
 
 bool valid_command(utils_str_view command) {
   return utils_str_view_eq_cstr(command, "toggle") || utils_str_view_eq_cstr(command, "show") ||
-         utils_str_view_eq_cstr(command, "hide") || utils_str_view_eq_cstr(command, "reload") ||
+         utils_str_view_eq_cstr(command, "supress") || utils_str_view_eq_cstr(command, "unsupress") ||
+         utils_str_view_eq_cstr(command, "reload") || utils_str_view_eq_cstr(command, "hide") ||
          utils_str_view_eq_cstr(command, "quit");
 }
 
